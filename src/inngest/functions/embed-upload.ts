@@ -1,5 +1,3 @@
-import mammoth from "mammoth";
-import { PDFParse } from "pdf-parse";
 import { inngest } from "@/lib/inngest";
 import { prisma } from "@/lib/prisma";
 import { embedText, extractTextWithGemini } from "@/lib/gemini";
@@ -36,6 +34,7 @@ function delay(ms: number) {
  */
 async function extractPdfText(bytes: Buffer): Promise<string | null> {
   // Try local text extraction first (fast, no API cost)
+  const { PDFParse } = await import("pdf-parse");
   const parser = new PDFParse({ data: bytes });
   try {
     const result = await parser.getText();
@@ -60,6 +59,7 @@ async function extractPdfText(bytes: Buffer): Promise<string | null> {
  */
 async function extractDocxText(bytes: Buffer): Promise<string | null> {
   try {
+    const mammoth = (await import("mammoth")).default;
     const result = await mammoth.extractRawText({ buffer: bytes });
     const text = result.value?.trim();
     if (result.messages.some((m) => m.type === "error")) {
