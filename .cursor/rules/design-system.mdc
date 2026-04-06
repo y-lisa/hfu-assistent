@@ -1,0 +1,593 @@
+---
+alwaysApply: true
+---
+---
+description: hfu-helper design system — tokens, components, and usage rules
+globs: ["**/*.tsx", "**/*.ts", "**/*.css", "**/*.mdx"]
+alwaysApply: true
+---
+
+# hfu-helper design system
+
+## Overview
+
+This design system defines the visual language for hfu-helper. All UI work must follow these tokens and rules. Do not introduce ad-hoc colors, spacing values, or radii outside of this system.
+
+---
+
+## Color tokens
+
+Define in `src/app/globals.css` under `:root` and `.dark`.
+
+```css
+:root {
+  /* --- Brand: Teal --- */
+  --color-brand-50:  #f4f9fa;
+  --color-brand-100: #e3f0f2;
+  --color-brand-200: #c6e1e4;
+  --color-brand-300: #a3ced3;
+  --color-brand-400: #75b6bd;
+  --color-brand-500: #198591;   /* primary brand */
+  --color-brand-600: #15717b;
+  --color-brand-700: #125d66;
+  --color-brand-800: #0d4349;
+  --color-brand-900: #08282c;
+
+  /* --- Neutrals --- */
+  --color-neutral-0:   #ffffff;
+  --color-neutral-50:  #f8f9f9;
+  --color-neutral-100: #f0f2f2;
+  --color-neutral-200: #e2e6e6;
+  --color-neutral-300: #c8cece;
+  --color-neutral-400: #9aa3a3;
+  --color-neutral-500: #6b7575;
+  --color-neutral-600: #4e5757;
+  --color-neutral-700: #353d3d;
+  --color-neutral-800: #222828;
+  --color-neutral-900: #111515;
+  --color-neutral-950: #080c0c;
+
+  /* --- Semantic surface --- */
+  --color-bg-page:       var(--color-neutral-50);
+  --color-bg-surface:    var(--color-neutral-0);
+  --color-bg-subtle:     var(--color-neutral-100);
+  --color-bg-muted:      var(--color-neutral-200);
+
+  /* --- Semantic text --- */
+  --color-text-primary:   var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-tertiary:  var(--color-neutral-400);
+  --color-text-disabled:  var(--color-neutral-300);
+  --color-text-inverse:   var(--color-neutral-0);
+  --color-text-brand:     var(--color-brand-500);
+
+  /* --- Semantic border --- */
+  --color-border-default:  var(--color-neutral-200);
+  --color-border-strong:   var(--color-neutral-300);
+  --color-border-brand:    var(--color-brand-500);
+  --color-border-focus:    var(--color-brand-400);
+
+  /* --- Semantic interactive --- */
+  --color-interactive-default:  var(--color-brand-500);
+  --color-interactive-hover:    var(--color-brand-600);
+  --color-interactive-active:   var(--color-brand-700);
+  --color-interactive-subtle:   var(--color-brand-50);
+  --color-interactive-muted:    var(--color-brand-100);
+
+  /* --- Feedback --- */
+  --color-success-bg:   #f0faf5;
+  --color-success-text: #166534;
+  --color-success-border: #bbf7d0;
+
+  --color-warning-bg:   #fffbeb;
+  --color-warning-text: #92400e;
+  --color-warning-border: #fde68a;
+
+  --color-error-bg:   #fff1f2;
+  --color-error-text: #9f1239;
+  --color-error-border: #fecdd3;
+
+  --color-info-bg:   var(--color-brand-50);
+  --color-info-text: var(--color-brand-700);
+  --color-info-border: var(--color-brand-200);
+}
+
+.dark {
+  /* --- Semantic surface --- */
+  --color-bg-page:    var(--color-neutral-950);
+  --color-bg-surface: var(--color-neutral-900);
+  --color-bg-subtle:  var(--color-neutral-800);
+  --color-bg-muted:   var(--color-neutral-700);
+
+  /* --- Semantic text --- */
+  --color-text-primary:   var(--color-neutral-50);
+  --color-text-secondary: var(--color-neutral-400);
+  --color-text-tertiary:  var(--color-neutral-500);
+  --color-text-disabled:  var(--color-neutral-600);
+  --color-text-inverse:   var(--color-neutral-900);
+  --color-text-brand:     var(--color-brand-400);
+
+  /* --- Semantic border --- */
+  --color-border-default: var(--color-neutral-700);
+  --color-border-strong:  var(--color-neutral-600);
+  --color-border-brand:   var(--color-brand-400);
+  --color-border-focus:   var(--color-brand-300);
+
+  /* --- Semantic interactive --- */
+  --color-interactive-default: var(--color-brand-400);
+  --color-interactive-hover:   var(--color-brand-300);
+  --color-interactive-active:  var(--color-brand-200);
+  --color-interactive-subtle:  var(--color-brand-900);
+  --color-interactive-muted:   var(--color-brand-800);
+
+  /* --- Feedback --- */
+  --color-success-bg:     #052e16;
+  --color-success-text:   #86efac;
+  --color-success-border: #166534;
+
+  --color-warning-bg:     #1c1400;
+  --color-warning-text:   #fcd34d;
+  --color-warning-border: #92400e;
+
+  --color-error-bg:     #1f0a0d;
+  --color-error-text:   #fda4af;
+  --color-error-border: #9f1239;
+
+  --color-info-bg:     var(--color-brand-900);
+  --color-info-text:   var(--color-brand-300);
+  --color-info-border: var(--color-brand-700);
+}
+```
+
+### Color usage rules
+
+- Always use semantic tokens (`--color-text-primary`, `--color-bg-surface`) in components — never raw brand or neutral hex values directly.
+- Brand tokens (`--color-brand-*`) are only used to define semantic tokens, or in one-off cases like illustrations, charts, or decorative elements.
+- Never hardcode `#198591` in components. Use `--color-interactive-default` or `--color-text-brand`.
+
+---
+
+## Typography
+
+```css
+:root {
+  --font-sans: "Geist", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  /* --- Scale --- */
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  1.875rem;  /* 30px */
+  --text-4xl:  2.25rem;   /* 36px */
+
+  /* --- Line heights --- */
+  --leading-tight:  1.25;
+  --leading-snug:   1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* --- Weights --- */
+  --font-normal:  400;
+  --font-medium:  500;
+  --font-semibold: 600;
+}
+```
+
+### Tailwind typography classes (use these in JSX)
+
+| Role | Class |
+|---|---|
+| Page heading | `text-3xl font-semibold text-[--color-text-primary] tracking-tight` |
+| Section heading | `text-xl font-semibold text-[--color-text-primary]` |
+| Card title | `text-base font-medium text-[--color-text-primary]` |
+| Body | `text-sm text-[--color-text-primary] leading-relaxed` |
+| Muted / caption | `text-xs text-[--color-text-secondary]` |
+| Label | `text-xs font-medium text-[--color-text-secondary] uppercase tracking-wide` |
+| Code inline | `font-mono text-sm text-[--color-brand-600] bg-[--color-brand-50] px-1.5 py-0.5 rounded-md` |
+
+---
+
+## Spacing
+
+Use Tailwind's default 4px base scale. Prefer multiples of 4.
+
+| Token | Value | Usage |
+|---|---|---|
+| `space-1` | 4px | Icon gaps, tight inline spacing |
+| `space-2` | 8px | Within components (icon + label) |
+| `space-3` | 12px | Between related elements |
+| `space-4` | 16px | Component padding, section gaps |
+| `space-6` | 24px | Card padding, section margins |
+| `space-8` | 32px | Between sections |
+| `space-12` | 48px | Page sections |
+| `space-16` | 64px | Large layout gaps |
+
+---
+
+## Border radius
+
+All corners are rounded. Use these values consistently.
+
+```css
+:root {
+  --radius-sm:   0.375rem;  /* 6px  — badges, tags, inputs */
+  --radius-md:   0.625rem;  /* 10px — buttons, small cards */
+  --radius-lg:   0.875rem;  /* 14px — cards, panels */
+  --radius-xl:   1.25rem;   /* 20px — modals, drawers, large surfaces */
+  --radius-full: 9999px;    /* pills, avatars */
+}
+```
+
+In `tailwind.config.ts`:
+```ts
+theme: {
+  extend: {
+    borderRadius: {
+      sm:   '0.375rem',
+      md:   '0.625rem',
+      lg:   '0.875rem',
+      xl:   '1.25rem',
+      full: '9999px',
+    },
+  },
+},
+```
+
+### Radius usage rules
+- Inputs, selects, textareas → `rounded-md`
+- Buttons → `rounded-md`
+- Cards, panels, containers → `rounded-lg`
+- Modals, sheets, drawers → `rounded-xl`
+- Avatars, status dots, icon buttons → `rounded-full`
+- Never use `rounded-none` except for intentional table cells or dividers.
+
+---
+
+## Shadows
+
+```css
+:root {
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  --shadow-brand: 0 0 0 3px rgb(25 133 145 / 0.20);
+}
+```
+
+| Usage | Shadow |
+|---|---|
+| Cards at rest | `shadow-sm` |
+| Cards on hover | `shadow-md` |
+| Dropdowns, popovers | `shadow-lg` |
+| Focus ring (brand) | `shadow-brand` via `ring-2 ring-[--color-border-focus]` |
+| Modals | `shadow-lg` |
+
+---
+
+## Component patterns
+
+### Button
+
+```tsx
+// Primary
+<button className="
+  inline-flex items-center justify-center gap-2
+  px-4 py-2 text-sm font-medium
+  bg-[--color-interactive-default] text-white
+  rounded-md
+  transition-colors duration-150
+  hover:bg-[--color-interactive-hover]
+  active:bg-[--color-interactive-active]
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--color-border-focus]
+  disabled:opacity-40 disabled:cursor-not-allowed
+">
+  Label
+</button>
+
+// Secondary / outline
+<button className="
+  inline-flex items-center justify-center gap-2
+  px-4 py-2 text-sm font-medium
+  bg-transparent text-[--color-interactive-default]
+  border border-[--color-border-brand]
+  rounded-md
+  transition-colors duration-150
+  hover:bg-[--color-interactive-subtle]
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--color-border-focus]
+  disabled:opacity-40 disabled:cursor-not-allowed
+">
+  Label
+</button>
+
+// Ghost
+<button className="
+  inline-flex items-center justify-center gap-2
+  px-4 py-2 text-sm font-medium
+  bg-transparent text-[--color-text-secondary]
+  rounded-md
+  transition-colors duration-150
+  hover:bg-[--color-bg-subtle] hover:text-[--color-text-primary]
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--color-border-focus]
+">
+  Label
+</button>
+
+// Destructive
+<button className="
+  inline-flex items-center justify-center gap-2
+  px-4 py-2 text-sm font-medium
+  bg-[--color-error-text] text-white
+  rounded-md
+  transition-colors duration-150
+  hover:opacity-90
+  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--color-error-border]
+  disabled:opacity-40 disabled:cursor-not-allowed
+">
+  Delete
+</button>
+```
+
+---
+
+### Input / Textarea
+
+```tsx
+<input className="
+  w-full px-3 py-2 text-sm
+  bg-[--color-bg-surface] text-[--color-text-primary]
+  border border-[--color-border-default]
+  rounded-md
+  placeholder:text-[--color-text-tertiary]
+  transition-colors duration-150
+  hover:border-[--color-border-strong]
+  focus:outline-none focus:border-[--color-border-brand]
+  focus:ring-2 focus:ring-[--color-border-focus] focus:ring-offset-0
+  disabled:opacity-40 disabled:cursor-not-allowed
+  read-only:bg-[--color-bg-subtle]
+" />
+```
+
+---
+
+### Card
+
+```tsx
+// Default card
+<div className="
+  bg-[--color-bg-surface]
+  border border-[--color-border-default]
+  rounded-lg p-6
+  shadow-sm
+">
+  {children}
+</div>
+
+// Interactive card (clickable)
+<div className="
+  bg-[--color-bg-surface]
+  border border-[--color-border-default]
+  rounded-lg p-6
+  shadow-sm cursor-pointer
+  transition-all duration-150
+  hover:shadow-md hover:border-[--color-border-brand]
+">
+  {children}
+</div>
+
+// Brand-tinted card (info/highlight)
+<div className="
+  bg-[--color-info-bg]
+  border border-[--color-info-border]
+  rounded-lg p-6
+">
+  {children}
+</div>
+```
+
+---
+
+### Badge / Tag
+
+```tsx
+// Default
+<span className="
+  inline-flex items-center px-2.5 py-0.5
+  text-xs font-medium
+  bg-[--color-bg-subtle] text-[--color-text-secondary]
+  rounded-full
+">
+  Label
+</span>
+
+// Brand
+<span className="
+  inline-flex items-center px-2.5 py-0.5
+  text-xs font-medium
+  bg-[--color-interactive-muted] text-[--color-interactive-default]
+  rounded-full
+">
+  Label
+</span>
+
+// Success / Warning / Error — swap color vars accordingly
+<span className="
+  inline-flex items-center px-2.5 py-0.5
+  text-xs font-medium
+  bg-[--color-success-bg] text-[--color-success-text]
+  border border-[--color-success-border]
+  rounded-full
+">
+  Done
+</span>
+```
+
+---
+
+### Chat message bubble
+
+```tsx
+// User message
+<div className="
+  self-end max-w-[75%]
+  bg-[--color-interactive-default] text-white
+  px-4 py-3 text-sm leading-relaxed
+  rounded-xl rounded-br-md
+">
+  {content}
+</div>
+
+// Assistant message
+<div className="
+  self-start max-w-[75%]
+  bg-[--color-bg-subtle] text-[--color-text-primary]
+  border border-[--color-border-default]
+  px-4 py-3 text-sm leading-relaxed
+  rounded-xl rounded-bl-md
+">
+  {content}
+</div>
+```
+
+---
+
+### Source citation pill
+
+```tsx
+<a
+  href={url}
+  target="_blank"
+  className="
+    inline-flex items-center gap-1.5 px-3 py-1
+    text-xs font-medium
+    bg-[--color-brand-50] text-[--color-brand-700]
+    border border-[--color-brand-200]
+    rounded-full
+    transition-colors duration-150
+    hover:bg-[--color-brand-100]
+  "
+>
+  <LinkIcon className="w-3 h-3" />
+  {label}
+</a>
+```
+
+---
+
+### Divider
+
+```tsx
+<hr className="border-0 border-t border-[--color-border-default]" />
+```
+
+---
+
+### Status dot
+
+```tsx
+// active/online
+<span className="inline-block w-2 h-2 rounded-full bg-[--color-success-text]" />
+
+// processing
+<span className="inline-block w-2 h-2 rounded-full bg-[--color-interactive-default] animate-pulse" />
+
+// error
+<span className="inline-block w-2 h-2 rounded-full bg-[--color-error-text]" />
+```
+
+---
+
+## Layout
+
+### Page shell
+
+```tsx
+<div className="min-h-screen bg-[--color-bg-page] text-[--color-text-primary] font-sans">
+  <aside className="
+    fixed inset-y-0 left-0 w-64
+    bg-[--color-bg-surface]
+    border-r border-[--color-border-default]
+    flex flex-col
+  ">
+    {/* sidebar */}
+  </aside>
+  <main className="ml-64 flex flex-col min-h-screen">
+    {children}
+  </main>
+</div>
+```
+
+### Chat layout
+
+```tsx
+<div className="flex flex-col h-full">
+  {/* messages */}
+  <div className="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-4">
+    {messages}
+  </div>
+  {/* input bar */}
+  <div className="
+    border-t border-[--color-border-default]
+    bg-[--color-bg-surface]
+    px-6 py-4
+  ">
+    {inputBar}
+  </div>
+</div>
+```
+
+---
+
+## Motion
+
+Keep animations subtle and purposeful. Use these classes consistently.
+
+```css
+/* Standard easing */
+--ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+--ease-in:      cubic-bezier(0.4, 0, 1, 1);
+--ease-out:     cubic-bezier(0, 0, 0.2, 1);
+
+/* Durations */
+--duration-fast:   100ms;
+--duration-normal: 150ms;
+--duration-slow:   250ms;
+```
+
+| Interaction | Class |
+|---|---|
+| Button hover/active | `transition-colors duration-150` |
+| Card hover lift | `transition-all duration-150` |
+| Sidebar/drawer slide | `transition-transform duration-250 ease-out` |
+| Fade in/out | `transition-opacity duration-150` |
+| Skeleton pulse | `animate-pulse` |
+| Processing dot | `animate-pulse` |
+
+---
+
+## Accessibility rules
+
+- All interactive elements must have a visible focus ring using `focus-visible:ring-2 focus-visible:ring-[--color-border-focus]`.
+- Never suppress focus outlines with `outline-none` without providing `focus-visible:ring-*` as a replacement.
+- Color contrast: `--color-text-primary` on `--color-bg-surface` must meet WCAG AA (4.5:1 minimum).
+- Brand color `#198591` on white passes AA for large text only — do not use as small body text on white. Use `--color-brand-700` (`#125d66`) for small text on light backgrounds.
+- All icon-only buttons must have an `aria-label`.
+- All form inputs must have a visible `<label>` or `aria-label`.
+
+---
+
+## Do / don't
+
+| Do | Don't |
+|---|---|
+| Use semantic color tokens | Hardcode `#198591` in components |
+| Round all corners per the radius scale | Mix `rounded-sm` on cards and `rounded-lg` on buttons |
+| Use `--color-text-secondary` for metadata | Use raw `text-gray-500` |
+| Use `shadow-sm` on cards at rest | Stack multiple shadows |
+| Use `transition-colors duration-150` on interactive elements | Use `transition-all` for color-only changes |
+| Use `rounded-full` for avatars and pills | Use `rounded-lg` for avatars |
+| Define new components using this token set | Introduce new one-off hex values |
