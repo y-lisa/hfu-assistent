@@ -9,7 +9,7 @@ A Norwegian chat assistant limited to **Helsestasjon for ungdom (HFU)** for simp
 - Knowledge base: upload PDF, `.docx`, or plain text
 - Retrieval-augmented answers when embedded chunks exist in the database
 - Optional Tavily web results when `TAVILY_API_KEY` is set
-- **No personalized medical advice** — the system instruction in `src/app/api/chat/route.ts` states that the assistant must not give personal diagnosis, treatment recommendations, or individualized medical advice, and must refer users to health professionals when appropriate.
+- **No personalized medical advice** - the system instruction in `src/app/api/chat/route.ts` states that the assistant must not give personal diagnosis, treatment recommendations, or individualized medical advice, and must refer users to health professionals when appropriate.
 
 ### Chat
 
