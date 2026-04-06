@@ -47,18 +47,18 @@ cp .env.example .env
 
 ### Required
 
-- `DATABASE_URL` | Neon Postgres **pooled** connection string — used at runtime for queries |
-- `DIRECT_URL` | **Direct** (unpooled) connection string — used by Prisma for migrations
-- `GOOGLE_API_KEY` | [Google AI Studio](https://aistudio.google.com/) API key for Gemini chat, embeddings, and the medical-advice classifier
-- `UPLOADTHING_TOKEN` | [UploadThing](https://uploadthing.com/) secret for document uploads
-- `NEXT_PUBLIC_APP_URL` | Public base URL of the app (e.g. `http://localhost:3000` in development)
+- `DATABASE_URL` - Neon Postgres **pooled** connection string — used at runtime for queries
+- `DIRECT_URL` - **Direct** (unpooled) connection string — used by Prisma for migrations
+- `GOOGLE_API_KEY` - [Google AI Studio](https://aistudio.google.com/) API key for Gemini chat, embeddings, and the medical-advice classifier
+- `UPLOADTHING_TOKEN` - [UploadThing](https://uploadthing.com/) secret for document uploads
+- `NEXT_PUBLIC_APP_URL` - Public base URL of the app (e.g. `http://localhost:3000` in development)
 
 ### Optional
 
-- `TAVILY_API_KEY` | [Tavily](https://tavily.com/) API key — enables web search in chat; omitted means no web search
-- `GEMINI_CHAT_MODEL` | Gemini model id for chat (default: `gemini-2.5-flash`)
-- `INNGEST_EVENT_KEY` | Inngest event key — **not** needed for local dev when using `bun run inngest:dev`
-- `INNGEST_SIGNING_KEY` | Inngest signing key — for production / hosted Inngest
+- `TAVILY_API_KEY` - [Tavily](https://tavily.com/) API key — enables web search in chat; omitted means no web search
+- `GEMINI_CHAT_MODEL` - Gemini model id for chat (default: `gemini-2.5-flash`)
+- `INNGEST_EVENT_KEY` - Inngest event key — **not** needed for local dev when using `bun run inngest:dev`
+- `INNGEST_SIGNING_KEY` - Inngest signing key — for production / hosted Inngest
 
 ## Setup
 
@@ -83,18 +83,16 @@ Second terminal (embeddings after upload):
 
 Open [http://localhost:3000](http://localhost:3000). Without Inngest dev, chat works but **upload embedding** does not.
 
-Production: `bun run build` && `bun run start`; set `NEXT_PUBLIC_APP_URL` and wire Inngest to `/api/inngest`.
-
 ## API overview
 
-- `POST /api/chat` — Chat with RAG + optional web context; plain-text stream (or fixed refusal if classified as personalized medical advice)
-- `GET /api/documents` — List uploaded documents
-- `DELETE /api/documents/[id]` — Delete a document and its chunks
-- `GET` / `POST` / `PUT /api/inngest` — Inngest endpoint for background functions
+- `POST /api/chat` - Chat with RAG + optional web context; plain-text stream (or fixed refusal if classified as personalized medical advice)
+- `GET /api/documents` - List uploaded documents
+- `DELETE /api/documents/[id]` - Delete a document and its chunks
+- `GET` / `POST` / `PUT /api/inngest` - Inngest endpoint for background functions
 
 ## Limitations
 
-- **Not medical advice** — classifier and prompt rules are not a legal guarantee; users should still consult professionals for personal health decisions.
+- **Not medical advice** - classifier and prompt rules are not a legal guarantee; users should still consult professionals for personal health decisions.
 - **Chats** are stored only in the browser (no server-side user accounts).
 - **Legacy `.doc`** is not supported for text extraction; use `.docx` or PDF.
 - UploadThing accepts several MIME types; the pipeline fully supports PDF, `.docx`, and UTF-8 text. Other types may not embed usefully.
