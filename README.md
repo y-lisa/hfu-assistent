@@ -1,6 +1,6 @@
 # HFU Assistent
 
-A Norwegian chat assistant created as a hobby project by **Lisa Ye** in the context of Helsestasjon for ungdom (HFU) to provide answers to simple health-related questions and custom knowledge. It uses Google Gemini 2.5 Flash for streaming replies, optional document RAG (PostgreSQL + pgvector), and optional web search via [Tavily](https://tavily.com/). It does not contain any sensitive business or personal information.
+A Norwegian chat assistant created as a hobby project by **Lisa Ye** in the fictional context of Helsestasjon for ungdom (HFU) to provide answers to simple health-related questions and custom knowledge. It uses Google Gemini 2.5 Flash for streaming replies, optional document RAG (PostgreSQL + pgvector), and optional web search via [Tavily](https://tavily.com/). It does not contain any sensitive business or personal information.
 
 ## Features
 
