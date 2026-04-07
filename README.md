@@ -1,6 +1,6 @@
 # HFU Assistent
 
-A Norwegian chat assistant limited to **Helsestasjon for ungdom (HFU)** for simple health-related questions. A hobby project, it uses Google Gemini 2.5 Flash for streaming replies, optional document RAG (PostgreSQL + pgvector), and optional web search via [Tavily](https://tavily.com/).
+A Norwegian chat assistant created as a hobby project by **Lisa Ye** in the context of Helsestasjon for ungdom (HFU) to provide answers to simple health-related questions and custom knowledge. It uses Google Gemini 2.5 Flash for streaming replies, optional document RAG (PostgreSQL + pgvector), and optional web search via [Tavily](https://tavily.com/). It does not contain any sensitive business or personal information.
 
 ## Features
 
@@ -8,8 +8,8 @@ A Norwegian chat assistant limited to **Helsestasjon for ungdom (HFU)** for simp
 - Multiple conversations stored in the browser (`localStorage`)
 - Knowledge base: upload PDF, `.docx`, or plain text
 - Retrieval-augmented answers when embedded chunks exist in the database
-- Optional Tavily web results when `TAVILY_API_KEY` is set
-- **No personalized medical advice** - the system instruction in `src/app/api/chat/route.ts` states that the assistant must not give personal diagnosis, treatment recommendations, or individualized medical advice, and must refer users to health professionals when appropriate.
+- Optional Tavily web results
+- **No personalized medical advice** - the system instruction in `src/app/api/chat/route.ts` guards the assistant from giving personal diagnosis, tratment recommendations or individualized advice, and must refer users to health professionals when appropriate.
 
 ### Chat
 
@@ -20,20 +20,18 @@ A Norwegian chat assistant limited to **Helsestasjon for ungdom (HFU)** for simp
 ![Upload your own files](public/docs/screenshots/03_kunnskapsbase.png)
 ![See the chatbot give answers based on your files](public/docs/screenshots/03_kunnskapsbase-svar.png)
 
-### Dark mode and guard against personalized medical advice
-
+### Guard against personalized medical advice. In dark mode.
 ![No personalized medical advice](public/docs/screenshots/04_guard-mork-modus.png)
 
 ## Tech stack
 
 - App: Next.js 16, React 19, TypeScript
 - UI: Tailwind CSS 4, Radix-based components (Shadcn)
-- Database: Neon PostgreSQL, Prisma 7, `pgvector` for embeddings 
-- Chat LLM: **Google Gemini 2.5 Flash** (`GEMINI_CHAT_MODEL`, default `gemini-2.5-flash`) 
-- Embeddings:  `gemini-embedding-2-preview` (3072 dimensions) 
+- Database: Neon PostgreSQL, Prisma 7
+- Chat LLM: **Google Gemini 2.5 Flash**
 - Uploads: UploadThing 
-- Background jobs: Inngest (`embed-upload` on `upload/file.completed`) 
-- Web search:  Tavily API (optional) 
+- Background jobs: Inngest
+- Web search: Tavily API (optional) 
 
 ## Prerequisites
 
@@ -92,11 +90,11 @@ Open [http://localhost:3000](http://localhost:3000). Without Inngest dev, chat w
 
 ## Limitations
 
-- **Not medical advice** - classifier and prompt rules are not a legal guarantee; users should still consult professionals for personal health decisions.
+- **Not medical advice** - users should still consult professionals for personal health decisions.
 - **Chats** are stored only in the browser (no server-side user accounts).
 - **Legacy `.doc`** is not supported for text extraction; use `.docx` or PDF.
-- UploadThing accepts several MIME types; the pipeline fully supports PDF, `.docx`, and UTF-8 text. Other types may not embed usefully.
-- `GEMINI_CHAT_MODEL` and provider quotas apply (the classifier adds an extra Gemini call per user message when it runs successfully).
+- The app uses UploadThing which fully supports PDF, `.docx`, and UTF-8 text. Other types may not embed usefully.
+- `GEMINI_CHAT_MODEL` and provider quotas apply.
 
 ## License
 
